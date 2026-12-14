@@ -8,6 +8,7 @@ import {
   formatSe,
   mainResults,
 } from '../data/icis2026'
+import BrandMark from './BrandMark.vue'
 
 const { $clicks } = useSlideContext()
 const step = computed(() => $clicks.value)
@@ -112,13 +113,28 @@ const conclusions = [
         <span class="concl-text">{{ c.text }}</span>
       </div>
     </div>
+
+    <div class="reg-brands" aria-label="DeepSeek-R1 and Hugging Face">
+      <BrandMark brand="deepseek" size="sm" />
+      <BrandMark brand="huggingface" size="sm" />
+    </div>
   </div>
 </template>
 
 <style scoped>
 .reg-reveal {
+  position: relative;
   display: flex;
   flex-direction: column;
+}
+
+.reg-brands {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .click-anchor {

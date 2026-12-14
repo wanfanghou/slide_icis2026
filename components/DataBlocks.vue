@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
+import hfLogo from '../assets/huggingface-logo.svg'
 
 const { $clicks } = useSlideContext()
 const step = computed(() => $clicks.value)
@@ -9,7 +10,8 @@ const isShown = (n: number) => step.value >= n
 </script>
 
 <template>
-  <div class="data-blocks">
+  <div class="data-layout">
+    <div class="data-blocks">
     <span v-click="1" class="click-anchor" />
     <span v-click="2" class="click-anchor" />
     <span v-click="3" class="click-anchor" />
@@ -19,7 +21,7 @@ const isShown = (n: number) => step.value >= n
 
     <div class="data-block" :class="{ shown: isShown(1), active: isActive(1) }">
       <div class="data-value">March 2026</div>
-      <div class="data-label">Data crawled — Hugging Face public API</div>
+      <div class="data-label">Data crawled from the public API</div>
     </div>
 
     <div class="data-block" :class="{ shown: isShown(2), active: isActive(2) }">
@@ -50,14 +52,74 @@ const isShown = (n: number) => step.value >= n
         Drop January 2025 (partial treatment month)
       </div>
     </div>
+    </div>
+
+    <aside class="data-brand">
+      <div class="data-brand-tile">
+        <img :src="hfLogo" alt="Hugging Face logo">
+      </div>
+      <div class="data-brand-text">
+        <div class="data-brand-name">Hugging Face</div>
+        <div class="data-brand-sub">Public model API</div>
+      </div>
+    </aside>
   </div>
 </template>
 
 <style scoped>
+.data-layout {
+  position: relative;
+}
+
 .data-blocks {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.data-brand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.data-brand-tile {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #e5e2db;
+  background: #ffffff;
+}
+
+.data-brand-tile img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.data-brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.data-brand-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--muted);
 }
 
 .click-anchor {

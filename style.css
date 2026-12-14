@@ -245,9 +245,15 @@
 .cover-rule {
   width: 64px;
   height: 1.5px;
-  margin: 30px auto 26px;
+  margin: 30px auto 22px;
   background: var(--accent);
   border-radius: 0;
+}
+
+.cover-brands {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 24px;
 }
 
 .cover-authors {
@@ -297,6 +303,12 @@
 
 .closing-thanks strong {
   color: var(--accent);
+}
+
+.closing-brands {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
 }
 
 .closing-takeaway {
@@ -955,6 +967,12 @@
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
+}
+
+.precondition-head-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .precondition-row {

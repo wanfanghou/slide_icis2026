@@ -20,6 +20,10 @@ selectable: true
 
 <div class="cover-rule"></div>
 
+<div class="cover-brands">
+  <BrandStrip />
+</div>
+
 <p class="cover-authors">
   <span class="cover-author-name">Wanfang Hou</span> <span class="cover-author-affiliation">(National University of Singapore)</span>,
   <span class="cover-author-name">Zhewen Liang</span> <span class="cover-author-affiliation">(Nanjing University)</span>,
@@ -40,18 +44,7 @@ class: anthropic-slide
 <div class="anthropic-grid">
   <div class="claude-card claude-chat-card">
     <div class="claude-card-head">
-      <svg class="claude-spark" viewBox="0 0 24 24" aria-hidden="true">
-        <g stroke="#d97757" stroke-width="2.4" stroke-linecap="round">
-          <line x1="12" y1="2.2" x2="12" y2="21.8" />
-          <line x1="2.2" y1="12" x2="21.8" y2="12" />
-          <line x1="5" y1="5" x2="19" y2="19" />
-          <line x1="19" y1="5" x2="5" y2="19" />
-          <line x1="7.4" y1="2.7" x2="16.6" y2="21.3" />
-          <line x1="16.6" y1="2.7" x2="7.4" y2="21.3" />
-          <line x1="2.7" y1="7.4" x2="21.3" y2="16.6" />
-          <line x1="21.3" y1="7.4" x2="2.7" y2="16.6" />
-        </g>
-      </svg>
+      <ClaudeMark />
       <span class="claude-word">Claude</span>
     </div>
     <div class="claude-chat">
@@ -124,7 +117,10 @@ heading: "DeepSeek-R1: the first open model to meet all three factors"
     <div class="precondition-head">Three factors</div>
     <div class="precondition-head" />
     <div class="precondition-head" />
-    <div class="precondition-head">DeepSeek-R1 · January 20, 2025</div>
+    <div class="precondition-head precondition-head-brand">
+      <BrandMark brand="deepseek" size="sm" />
+      <span>DeepSeek-R1 · January 20, 2025</span>
+    </div>
   </div>
   <div class="precondition-row">
     <div class="precondition-name">Capable</div>
@@ -174,20 +170,7 @@ So our research question has two parts. First, the build choice: do vendors buil
 layout: academic
 heading: "Three hypotheses"
 ---
-<div class="factor-list">
-  <div class="factor-row">
-    <div class="factor-name">H1 · Productivity</div>
-    <div class="factor-desc">Will DeepSeek-R1 lead AI model vendors to release more models, or fewer?</div>
-  </div>
-  <div v-click class="factor-row">
-    <div class="factor-name">H2 · Direction</div>
-    <div class="factor-desc">Will they release more DeepSeek-derived and distilled models — or more original foundation models?</div>
-  </div>
-  <div v-click class="factor-row">
-    <div class="factor-name">H3 · Openness</div>
-    <div class="factor-desc">Will they be more open, or more closed?</div>
-  </div>
-</div>
+<HypothesesSlide />
 
 <!--
 [~0:50] Three questions follow from the framework. H1, productivity: will DeepSeek-R1 lead AI model vendors to release more models, or fewer? H2, direction: will they release more DeepSeek-derived and distilled models — or more original foundation models? H3, openness: will they be more open, or more closed? We treat H3 as a secondary governance implication.
@@ -235,24 +218,7 @@ heading: "Regression results"
 layout: academic
 heading: "Findings"
 ---
-<div class="factor-list is-wide">
-  <div class="factor-row">
-    <div class="factor-name">More releases</div>
-    <div class="factor-desc">DeepSeek-R1 leads vendors to release more models.</div>
-  </div>
-  <div v-click class="factor-row">
-    <div class="factor-name">More derivatives</div>
-    <div class="factor-desc">Vendors build on DeepSeek-R1 — more DeepSeek-derived and distilled models, fewer original foundation models.</div>
-  </div>
-  <div v-click class="factor-row">
-    <div class="factor-name">More open</div>
-    <div class="factor-desc">Vendors license more permissively.</div>
-  </div>
-</div>
-
-<div v-click class="finding-close">
-  DeepSeek-R1 shifts vendors toward <strong>building on an existing model</strong> — not <strong>training from scratch</strong>.
-</div>
+<FindingsSlide />
 
 <!--
 [~1:00] So how does DeepSeek-R1 affect the choice? Three findings. First, vendors release more models. Second, they build on DeepSeek-R1 — more DeepSeek-derived and distilled models, and fewer original foundation models. Third, they license more permissively. Together, DeepSeek-R1 shifts vendors toward building on an existing model rather than training from scratch.
@@ -288,6 +254,10 @@ heading: "Thank you"
 
 <div class="closing-thanks">
   Questions welcome
+</div>
+
+<div class="closing-brands">
+  <BrandStrip />
 </div>
 
 <div class="closing-bottom">
