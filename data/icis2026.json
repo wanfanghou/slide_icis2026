@@ -1,0 +1,323 @@
+{
+  "paper": {
+    "title": "Closed No More: How DeepSeek-R1 Reshaped the Productivity, Direction, and Openness of AI Innovation",
+    "shortTitle": "Closed No More",
+    "venue": "ICIS 2026",
+    "documentType": "Short Paper",
+    "authors": [
+      {
+        "name": "Wanfang Hou",
+        "affiliation": "National University of Singapore"
+      },
+      {
+        "name": "Zhewen Liang",
+        "affiliation": "Nanjing University"
+      },
+      {
+        "name": "Lele Kang",
+        "affiliation": "Nanjing University"
+      }
+    ],
+    "eventDate": "January 20, 2025",
+    "eventLabel": "DeepSeek-R1 release"
+  },
+  "sample": {
+    "records": 2715140,
+    "period": "March 2022 – March 2026",
+    "organizations": 3787,
+    "orgMonthsBeforeExclusion": 111906,
+    "orgMonthsAnalysis": 108119,
+    "minPreReleases": 3,
+    "excludedBulkOrganizations": 51,
+    "bulkMonthlyThreshold": 200,
+    "robustnessMonthlyThreshold": 300,
+    "looLargestOrganizations": 15,
+    "partiallyTreatedMonth": "January 2025",
+    "firstPostMonth": "February 2025"
+  },
+  "descriptive": [
+    {
+      "variable": "ModelCount",
+      "observations": 81528,
+      "mean": 0.803,
+      "sd": 4.805,
+      "min": 0,
+      "p75": 0,
+      "p90": 1,
+      "max": 189
+    },
+    {
+      "variable": "TreatProp",
+      "observations": 81528,
+      "mean": 0.257,
+      "sd": 0.346,
+      "min": 0,
+      "p75": 0.5,
+      "p90": 0.863,
+      "max": 1
+    },
+    {
+      "variable": "Post",
+      "observations": 81528,
+      "mean": 0.5,
+      "sd": 0.5,
+      "min": 0,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "variable": "TreatProp x Post",
+      "observations": 81528,
+      "mean": 0.138,
+      "sd": 0.288,
+      "min": 0,
+      "p75": 0,
+      "p90": 0.667,
+      "max": 1
+    },
+    {
+      "variable": "HHITag",
+      "observations": 81528,
+      "mean": 0.168,
+      "sd": 0.359,
+      "min": 0,
+      "p75": 0,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "variable": "CumModel",
+      "observations": 81528,
+      "mean": 2.381,
+      "sd": 1.026,
+      "min": 0.693,
+      "p75": 2.944,
+      "p90": 3.829,
+      "max": 7.098
+    },
+    {
+      "variable": "Tenure",
+      "observations": 81528,
+      "mean": 2.508,
+      "sd": 0.89,
+      "min": 0,
+      "p75": 3.178,
+      "p90": 3.466,
+      "max": 3.871
+    },
+    {
+      "variable": "TaskBreadth",
+      "observations": 81528,
+      "mean": 0.824,
+      "sd": 0.491,
+      "min": 0,
+      "p75": 1.099,
+      "p90": 1.386,
+      "max": 3.332
+    },
+    {
+      "variable": "FrameBreadth",
+      "observations": 81528,
+      "mean": 0.746,
+      "sd": 0.331,
+      "min": 0,
+      "p75": 0.693,
+      "p90": 1.099,
+      "max": 3.135
+    },
+    {
+      "variable": "Active6M",
+      "observations": 81528,
+      "mean": 0.531,
+      "sd": 0.499,
+      "min": 0,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "variable": "ShareBase",
+      "observations": 11884,
+      "mean": 0.757,
+      "sd": 0.396,
+      "min": 0,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "variable": "ShareDeepSeek",
+      "observations": 11884,
+      "mean": 0.0059,
+      "sd": 0.0668,
+      "min": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 1
+    },
+    {
+      "variable": "ShareDistill",
+      "observations": 11884,
+      "mean": 0.0108,
+      "sd": 0.0906,
+      "min": 0,
+      "p75": 0,
+      "p90": 0,
+      "max": 1
+    },
+    {
+      "variable": "SharePermissive",
+      "observations": 7863,
+      "mean": 0.673,
+      "sd": 0.443,
+      "min": 0,
+      "p75": 1,
+      "p90": 1,
+      "max": 1
+    }
+  ],
+  "mainResults": [
+    {
+      "id": "modelCount",
+      "column": 1,
+      "hypothesis": "H1",
+      "outcome": "ModelCount",
+      "subtitle": "it",
+      "estimator": "PPML",
+      "estimate": 0.434,
+      "se": 0.177,
+      "pValue": "0.014",
+      "stars": "**",
+      "n": 81528,
+      "r2": 0.488,
+      "sample": "PPML estimation sample"
+    },
+    {
+      "id": "shareBase",
+      "column": 2,
+      "hypothesis": "H2c",
+      "outcome": "ShareBase",
+      "subtitle": "it",
+      "estimator": "OLS",
+      "estimate": -0.076,
+      "se": 0.034,
+      "pValue": "0.027",
+      "stars": "**",
+      "n": 11884,
+      "r2": 0.415,
+      "sample": "Active organization-months"
+    },
+    {
+      "id": "shareDeepSeek",
+      "column": 3,
+      "hypothesis": "H2a",
+      "outcome": "ShareDeepSeek",
+      "subtitle": "it",
+      "estimator": "OLS",
+      "estimate": 0.02,
+      "se": 0.006,
+      "pValue": "< 0.001",
+      "stars": "***",
+      "n": 11884,
+      "r2": 0.427,
+      "sample": "Active organization-months"
+    },
+    {
+      "id": "shareDistill",
+      "column": 4,
+      "hypothesis": "H2b",
+      "outcome": "ShareDistill",
+      "subtitle": "it",
+      "estimator": "OLS",
+      "estimate": 0.024,
+      "se": 0.012,
+      "pValue": "0.037",
+      "stars": "**",
+      "n": 11884,
+      "r2": 0.107,
+      "sample": "Active organization-months"
+    },
+    {
+      "id": "sharePermissive",
+      "column": 5,
+      "hypothesis": "H3",
+      "outcome": "SharePermissive",
+      "subtitle": "it",
+      "estimator": "OLS",
+      "estimate": 0.156,
+      "se": 0.044,
+      "pValue": "< 0.001",
+      "stars": "***",
+      "n": 7863,
+      "r2": 0.496,
+      "sample": "License-declared organization-months"
+    }
+  ],
+  "magnitudes": {
+    "modelCount": {
+      "fullTreatmentPct": 54.3,
+      "p75": 0.5,
+      "p75Pct": 24.2,
+      "p90": 0.923,
+      "p90Pct": 49.3
+    },
+    "directionFullTreatmentPp": {
+      "shareDeepSeek": 2.0,
+      "shareDistill": 2.4,
+      "shareBase": -7.6
+    }
+  },
+  "robustness": {
+    "pretrendWindow": "k = -5 to k = -3",
+    "pretrendP": [
+      {
+        "outcome": "ModelCount",
+        "p": 0.799
+      },
+      {
+        "outcome": "ShareBase",
+        "p": 0.533
+      },
+      {
+        "outcome": "ShareDeepSeek",
+        "p": 0.454
+      },
+      {
+        "outcome": "ShareDistill",
+        "p": 0.905
+      },
+      {
+        "outcome": "SharePermissive",
+        "p": 0.379
+      }
+    ],
+    "threshold300": [
+      {
+        "outcome": "ModelCount",
+        "estimate": 0.619,
+        "pValue": "0.008"
+      },
+      {
+        "outcome": "ShareBase",
+        "estimate": -0.076,
+        "pValue": "0.024"
+      },
+      {
+        "outcome": "ShareDeepSeek",
+        "estimate": 0.021,
+        "pValue": "< 0.001"
+      },
+      {
+        "outcome": "ShareDistill",
+        "estimate": 0.024,
+        "pValue": "0.032"
+      },
+      {
+        "outcome": "SharePermissive",
+        "estimate": 0.154,
+        "pValue": "< 0.001"
+      }
+    ]
+  }
+}

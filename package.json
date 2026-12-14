@@ -1,0 +1,28 @@
+{
+  "name": "academic-slides-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable, web-based academic presentation system built with Slidev, Vue 3, TypeScript, KaTeX, and ECharts.",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "dev:remote": "slidev --host 0.0.0.0",
+    "build": "slidev build",
+    "export": "node scripts/export-pdf.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "validate": "node scripts/validate-content.mjs",
+    "check": "npm run validate && npm run typecheck && slidev build"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "vue-echarts": "^8.4.0"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.3.1",
+    "@slidev/parser": "^53.3.1",
+    "@types/node": "^24.10.0",
+    "playwright-chromium": "^1.66.0",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.1"
+  }
+}

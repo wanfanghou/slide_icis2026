@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build and export outputs
+dist/
+exports/
+.slidev/
+__pycache__/
+*.pyc
+*.local
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
