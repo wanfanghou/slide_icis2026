@@ -95,12 +95,23 @@ const isShown = (n: number) => step.value >= n
 }
 
 .design-block {
+  position: relative;
   display: grid;
   grid-template-columns: 195px 70px 1fr;
   align-items: center;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.design-block + .design-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 1px;
+  background: var(--line);
 }
 
 .design-block.shown {

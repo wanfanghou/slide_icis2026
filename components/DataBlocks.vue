@@ -2,6 +2,12 @@
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 import hfLogo from '../assets/huggingface-logo.svg'
+import qwenLogo from '../assets/qwen-logo.svg'
+import metaLogo from '../assets/meta-logo.svg'
+import deepseekLogo from '../assets/deepseek-logo.svg'
+import mistralLogo from '../assets/mistral-logo.svg'
+import nvidiaLogo from '../assets/nvidia-logo.svg'
+import googleLogo from '../assets/google-logo.svg'
 
 const { $clicks } = useSlideContext()
 const step = computed(() => $clicks.value)
@@ -21,17 +27,38 @@ const isShown = (n: number) => step.value >= n
 
     <div class="data-block" :class="{ shown: isShown(1), active: isActive(1) }">
       <div class="data-value">March 2026</div>
-      <div class="data-label">Data crawled from the public API</div>
+      <div class="data-label data-label-source">
+        <img class="data-source-logo" :src="hfLogo" alt="Hugging Face logo">
+        <span>Data crawled from the Hugging Face public API</span>
+      </div>
     </div>
 
     <div class="data-block" :class="{ shown: isShown(2), active: isActive(2) }">
       <div class="data-value">2,715,140</div>
-      <div class="data-label">Model records</div>
+      <div class="data-label entity-label">
+        <span>Model records</span>
+        <span class="entity-strip" aria-label="Examples of famous models on Hugging Face">
+          <span class="entity-chip"><img :src="qwenLogo" alt="Qwen">Qwen2.5</span>
+          <span class="entity-chip"><img :src="deepseekLogo" alt="DeepSeek">DeepSeek-R1</span>
+          <span class="entity-chip"><img :src="metaLogo" alt="Meta Llama">Llama 3</span>
+          <span class="entity-chip"><img :src="mistralLogo" alt="Mistral AI">Mistral 7B</span>
+          <span class="entity-chip"><img :src="googleLogo" alt="Google Gemma">Gemma 2</span>
+        </span>
+      </div>
     </div>
 
     <div class="data-block" :class="{ shown: isShown(3), active: isActive(3) }">
       <div class="data-value">3,787</div>
-      <div class="data-label">Organizations</div>
+      <div class="data-label entity-label">
+        <span>Organizations</span>
+        <span class="entity-strip" aria-label="Examples of organizations on Hugging Face">
+          <span class="entity-chip"><img :src="qwenLogo" alt="Qwen">Qwen</span>
+          <span class="entity-chip"><img :src="metaLogo" alt="Meta Llama">Llama</span>
+          <span class="entity-chip"><img :src="deepseekLogo" alt="DeepSeek">DeepSeek</span>
+          <span class="entity-chip"><img :src="mistralLogo" alt="Mistral AI">Mistral</span>
+          <span class="entity-chip"><img :src="nvidiaLogo" alt="NVIDIA">NVIDIA</span>
+        </span>
+      </div>
     </div>
 
     <div class="data-block" :class="{ shown: isShown(4), active: isActive(4) }">
@@ -53,16 +80,6 @@ const isShown = (n: number) => step.value >= n
       </div>
     </div>
     </div>
-
-    <aside class="data-brand">
-      <div class="data-brand-tile">
-        <img :src="hfLogo" alt="Hugging Face logo">
-      </div>
-      <div class="data-brand-text">
-        <div class="data-brand-name">Hugging Face</div>
-        <div class="data-brand-sub">Public model API</div>
-      </div>
-    </aside>
   </div>
 </template>
 
@@ -77,49 +94,48 @@ const isShown = (n: number) => step.value >= n
   gap: 14px;
 }
 
-.data-brand {
-  position: absolute;
-  top: 0;
-  right: 0;
+.data-label-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.entity-label {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 14px 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
 }
 
-.data-brand-tile {
-  width: 42px;
-  height: 42px;
-  display: flex;
+.entity-strip {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  border: 1px solid #e5e2db;
-  background: #ffffff;
+  gap: 10px;
 }
 
-.data-brand-tile img {
-  width: 28px;
-  height: 28px;
-  display: block;
-}
-
-.data-brand-name {
+.entity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
-.data-brand-sub {
-  margin-top: 2px;
-  font-size: 11.5px;
-  line-height: 1.25;
-  color: var(--muted);
+.entity-chip img {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex: none;
+}
+
+.data-source-logo {
+  width: 25px;
+  height: 25px;
+  flex: none;
+  display: block;
 }
 
 .click-anchor {
