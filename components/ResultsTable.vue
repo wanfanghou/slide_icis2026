@@ -43,11 +43,7 @@ import {
           <td v-for="result in mainResults" :key="result.id">Yes</td>
         </tr>
         <tr class="stat-row">
-          <td>Org FE</td>
-          <td v-for="result in mainResults" :key="result.id">Yes</td>
-        </tr>
-        <tr class="stat-row">
-          <td>Month FE</td>
+          <td>Org &amp; month FE</td>
           <td v-for="result in mainResults" :key="result.id">Yes</td>
         </tr>
         <tr class="stat-row">
@@ -65,9 +61,7 @@ import {
       </tbody>
     </table>
     <div class="results-note">
-      Note: ModelCount is estimated by PPML; share outcomes by OLS. All specifications include lagged
-      controls, organization fixed effects, and month fixed effects. Standard errors clustered by
-      organization in parentheses. January 2025 is excluded.
+      Standard errors clustered by organization in parentheses. January 2025 excluded.
       <span class="accent-text">*** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.10.</span>
     </div>
   </div>

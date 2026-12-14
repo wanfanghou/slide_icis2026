@@ -9,10 +9,10 @@ info: |
 aspectRatio: 16/9
 routerMode: hash
 transition: fade
+clickAnimation: fade-in up
 colorSchema: light
+selectable: true
 ---
-
-<div class="cover-eyebrow">ICIS 2026 · Short Paper</div>
 
 <h1 class="cover-title">Closed No More</h1>
 
@@ -20,13 +20,13 @@ colorSchema: light
 
 <div class="cover-rule"></div>
 
-<div class="cover-authors">
-  <span><span class="cover-author-name">Wanfang Hou</span> <span class="cover-author-affiliation">· National University of Singapore</span></span>
-  <span><span class="cover-author-name">Zhewen Liang</span> <span class="cover-author-affiliation">· Nanjing University</span></span>
-  <span><span class="cover-author-name">Lele Kang</span> <span class="cover-author-affiliation">· Nanjing University</span></span>
-</div>
+<p class="cover-authors">
+  <span class="cover-author-name">Wanfang Hou</span> <span class="cover-author-affiliation">(National University of Singapore)</span>,
+  <span class="cover-author-name">Zhewen Liang</span> <span class="cover-author-affiliation">(Nanjing University)</span>,
+  <span class="cover-author-name">Lele Kang</span> <span class="cover-author-affiliation">(Nanjing University)</span>
+</p>
 
-<div class="cover-venue">ICIS 2026 · Research Presentation</div>
+<p class="cover-venue">ICIS 2026</p>
 
 <!--
 [~0:30] Good morning. I am presenting "Closed No More: How DeepSeek-R1 Reshaped the Productivity, Direction, and Openness of AI Innovation," joint work with Zhewen Liang and Lele Kang. The paper asks what happens to an innovation ecosystem when a frontier model is released with open weights, but without an equivalently open production process.
@@ -34,33 +34,26 @@ colorSchema: light
 
 ---
 layout: academic
-section: Motivation
-heading: "The frontier was closed. Then R1 shipped open weights."
+heading: "The frontier was closed."
 ---
-<TwoColumn ratio="1fr 1fr" gap="20px">
+<TwoColumn ratio="1fr 1fr" gap="36px">
 <template #left>
-<AcademicPanel kicker="Before R1" title="Closed frontier logic">
-<ul class="clean-list">
-<li>Frontier capability came from a few <strong>capital-intensive, closed-source incumbents</strong>.</li>
-<li>Leading models were distributed mainly as <strong>black-box APIs</strong> — no weights, training data, or training procedures.</li>
-<li>Open-weight models used <strong>bespoke or restrictive licenses</strong>; capability and permissive openness were treated as substitutes.</li>
-</ul>
+<AcademicPanel title="Closed frontier">
+<p>Frontier capability came from a few closed incumbents.</p>
+<p style="margin-top: 8px;">Open weights came with restrictive licenses.</p>
 </AcademicPanel>
 </template>
 <template #right>
-<AcademicPanel kicker="January 20, 2025" title="The DeepSeek-R1 release" accent>
-<ul class="clean-list">
-<li><strong>Trained weights</strong> under permissive terms, with a public reasoning and distillation approach.</li>
-<li>Capabilities became <strong>executable, adaptable, and transmissible</strong> to downstream organizations.</li>
-<li>But <strong>data, code, engineering decisions, and compute</strong> were not equivalently disclosed.</li>
-</ul>
+<AcademicPanel v-click title="DeepSeek-R1 — January 20, 2025" accent>
+<p>Open weights and a public distillation route.</p>
+<p style="margin-top: 8px;">But data, code, and compute stayed closed.</p>
 </AcademicPanel>
 </template>
 </TwoColumn>
 
-<div style="margin-top: 14px;">
-<Callout label="Key distinction">
-<strong>Asymmetric openness:</strong> high artifact-level openness without equivalent process-level reproducibility.
+<div style="margin-top: 22px;">
+<Callout v-click>
+<strong>Asymmetric openness:</strong> open artifact, partially open process.
 </Callout>
 </div>
 
@@ -72,14 +65,13 @@ On January 20, 2025, DeepSeek-R1 released trained weights under permissive terms
 
 ---
 layout: academic
-section: Research Question
-heading: "What does asymmetric openness do to follow-on innovation?"
+heading: "What does asymmetric openness change?"
 ---
-<Callout label="Research question" tone="neutral">
-How does the asymmetric openness of a high-capability foundation-model release reshape the <strong>volume</strong> and <strong>technical direction</strong> of follow-on innovation, and which organizations are positioned to exploit it?
+<Callout tone="neutral">
+How does DeepSeek-R1's asymmetric openness reshape <strong>follow-on innovation</strong> — and which organizations exploit it?
 </Callout>
 
-<div style="margin-top: 12px;">
+<div v-click style="margin-top: 22px;">
 <AsymmetricOpennessDiagram />
 </div>
 
@@ -91,29 +83,25 @@ The key conceptual move is the distinction between artifact openness and process
 
 ---
 layout: academic
-section: Theory & Hypotheses
-heading: "Prior related knowledge conditions who can exploit the shock"
+heading: "Three hypotheses"
 ---
-<TwoColumn ratio="0.9fr 1.1fr" gap="22px">
+<TwoColumn ratio="0.85fr 1.15fr" gap="36px">
 <template #left>
-<AcademicPanel kicker="Boundary condition" title="Absorptive capacity">
-<p>Pre-event text-generation share proxies <strong>prior related knowledge</strong>: compatible data pipelines, model-development routines, and evaluation practices.</p>
-<p style="margin-top: 10px;"><strong>Common opportunity, heterogeneous response.</strong> The released capability is available to everyone; prior related knowledge determines who can recognize and deploy it.</p>
-<div style="margin-top: 12px;">
-<span class="chip chip-accent">TreatProp<sub>i</sub> = pre-R1 text-generation share</span>
-</div>
+<AcademicPanel title="Prior related knowledge">
+<p>Pre-event text-generation share proxies prior related knowledge.</p>
+<p style="margin-top: 10px;">A common opportunity — but unequal ability to exploit it.</p>
 </AcademicPanel>
 </template>
 <template #right>
 <div class="stack-sm">
-<HypothesisCard code="H1 · Productivity" title="Release volume">
-Following the DeepSeek-R1 release, organizations with higher pre-event text-generation relatedness exhibit a greater increase in monthly model release volume.
+<HypothesisCard v-click code="H1 · Productivity" title="More releases">
+Higher monthly model release volume.
 </HypothesisCard>
-<HypothesisCard code="H2 · Direction" title="Portfolio redirection">
-Higher-relatedness organizations exhibit greater increases in <strong>DeepSeek-derived</strong> and <strong>distilled</strong> shares, and a greater decrease in <strong>from-scratch base-model</strong> share.
+<HypothesisCard v-click code="H2 · Direction" title="More derivatives">
+More DeepSeek-derived and distilled models; fewer from-scratch base models.
 </HypothesisCard>
-<HypothesisCard code="H3 · Openness" title="Secondary governance implication">
-Higher-relatedness organizations exhibit a greater increase in the share of permissively licensed releases.
+<HypothesisCard v-click code="H3 · Openness" title="More permissive licensing">
+Higher permissive-license share (secondary).
 </HypothesisCard>
 </div>
 </template>
@@ -127,34 +115,25 @@ This yields three hypotheses. H1, productivity: higher-relatedness organizations
 
 ---
 layout: academic
-section: Data & Setting
-heading: "Hugging Face as a registry of executable innovation inputs"
+heading: "Data from Hugging Face"
 ---
 <div class="kpi-row">
-<StatCard value="2,715,140" label="Model records" note="Public API · Mar 2022 – Mar 2026" tone="accent" />
-<StatCard value="3,787" label="Organizations" note="Unbalanced organization–month panel" />
-<StatCard value="108,119" label="Org-months" note="After excluding Jan 2025 (111,906 before)" />
-<StatCard value="51" label="Bulk orgs excluded" note="Any single-month releases &gt; 200" />
+<StatCard value="2,715,140" label="Model records" tone="accent" />
+<StatCard value="3,787" label="Organizations" />
+<StatCard value="108,119" label="Org-months" />
+<StatCard value="51" label="Bulk orgs excluded" />
 </div>
 
-<div style="margin-top: 14px;">
-<TwoColumn ratio="1fr 1fr" gap="20px">
+<div v-click style="margin-top: 28px;">
+<TwoColumn ratio="1fr 1fr" gap="36px">
 <template #left>
-<AcademicPanel kicker="Platform telemetry" title="Three measured constructs">
-<ul class="clean-list">
-<li><span class="mono">base_model</span> — parent–child edges for <strong>lineage reconstruction</strong>.</li>
-<li><span class="mono">pipeline_tag</span> — release task classification, the basis for <strong>text-generation relatedness</strong>.</li>
-<li><strong>Declared license</strong> per release — direct measurement of <strong>licensing choice</strong>.</li>
-</ul>
+<AcademicPanel title="Hugging Face telemetry">
+<p><span class="mono">base_model</span> · <span class="mono">pipeline_tag</span> · <span class="mono">license</span></p>
 </AcademicPanel>
 </template>
 <template #right>
-<AcademicPanel kicker="Sample rules" title="Stable pre-event behavior">
-<ul class="clean-list">
-<li><strong>At least 3 pre-R1 releases</strong> per organization.</li>
-<li>Exclude <strong>51 bulk publishers</strong> above 200 releases in any month (automated quantization pipelines, mirrors, scripted derivatives).</li>
-<li>Exclude <strong>January 2025</strong> as partially treated; February 2025 is the first post month.</li>
-</ul>
+<AcademicPanel title="Sample rules">
+<p>≥ 3 pre-R1 releases · exclude Jan 2025 · exclude bulk publishers (&gt; 200/month)</p>
 </AcademicPanel>
 </template>
 </TwoColumn>
@@ -168,7 +147,6 @@ Hugging Face gives us three useful pieces of telemetry: base_model for lineage r
 
 ---
 layout: academic
-section: Method
 heading: "Continuous-treatment difference-in-differences"
 ---
 <div class="equation-block">
@@ -178,29 +156,14 @@ Y_{it} = \beta\,(\mathrm{TreatProp}_i \times \mathrm{Post}_t) + \gamma X_{i,t-1}
 $$
 
 </div>
-<div class="equation-caption">Organization and year-month fixed effects · lagged controls X<sub>i,t−1</sub> · standard errors clustered by organization</div>
+<div class="equation-caption">Organization and year-month fixed effects · standard errors clustered by organization</div>
 
-<div style="margin-top: 13px;">
-<TwoColumn ratio="1.05fr 0.95fr" gap="20px">
-<template #left>
-<AcademicPanel kicker="Measurement" title="Five outcomes, three dimensions">
+<div style="margin-top: 22px;">
 <ul class="clean-list">
-<li><strong>Productivity:</strong> <span class="mono">ModelCount</span> — monthly releases (<strong>PPML</strong>).</li>
-<li><strong>Direction:</strong> <span class="mono">ShareBase</span>, <span class="mono">ShareDeepSeek</span>, <span class="mono">ShareDistill</span> (<strong>OLS</strong>, active org-months).</li>
-<li><strong>Openness:</strong> <span class="mono">SharePermissive</span> (<strong>OLS</strong>, license-declared org-months).</li>
+<li v-click><strong>TreatProp:</strong> pre-R1 text-generation share; <strong>Post:</strong> 2025m2 onward.</li>
+<li v-click><strong>Outcomes:</strong> ModelCount · ShareBase · ShareDeepSeek · ShareDistill · SharePermissive.</li>
+<li v-click><strong>Estimation:</strong> PPML for counts, OLS for shares; six lagged controls.</li>
 </ul>
-</AcademicPanel>
-</template>
-<template #right>
-<AcademicPanel kicker="Design details" title="Identification choices">
-<ul class="clean-list">
-<li><strong>Post</strong> = 2025m2 onward; <strong>January 2025</strong> is excluded as partially treated.</li>
-<li><strong>Six lagged controls:</strong> HHITag, ln(CumModel+1), ln(Tenure+1), ln(TaskBreadth+1), ln(FrameBreadth+1), Active6M.</li>
-<li>PPML accommodates <strong>zeros and heteroskedasticity</strong>; OLS is used for share outcomes.</li>
-</ul>
-</AcademicPanel>
-</template>
-</TwoColumn>
 </div>
 
 <!--
@@ -211,25 +174,18 @@ The three direction outcomes are constructed from the structural child-to-parent
 
 ---
 layout: academic
-section: Descriptive Evidence
-heading: "Release activity is sparse and heavily zero-inflated"
+heading: "Release activity is sparse"
 ---
-<TwoColumn ratio="1.05fr 0.95fr" gap="22px">
+<TwoColumn ratio="1.05fr 0.95fr" gap="36px">
 <template #left>
 <DescriptiveChart />
-<div class="chart-caption">Table 1 outcomes: mean vs. 90th percentile (P90).</div>
+<div class="chart-caption">Table 1: mean vs. 90th percentile (P90).</div>
 </template>
 <template #right>
-<div class="stack-sm">
-<AcademicPanel kicker="ModelCount">
-<p class="small">Mean <strong>0.803</strong>, SD <strong>4.805</strong>; <strong>P75 = 0</strong> and <strong>P90 = 1</strong>. Most organization-months release no model.</p>
-</AcademicPanel>
-<AcademicPanel kicker="Derivative shares">
-<p class="small"><span class="mono">ShareDeepSeek</span> mean <strong>0.006</strong>; <span class="mono">ShareDistill</span> mean <strong>0.011</strong>; both have <strong>P90 = 0</strong>.</p>
-</AcademicPanel>
-<AcademicPanel kicker="Portfolio composition">
-<p class="small"><span class="mono">ShareBase</span> mean <strong>0.757</strong>; <span class="mono">SharePermissive</span> mean <strong>0.673</strong> among license-declared org-months.</p>
-</AcademicPanel>
+<div class="point-list">
+<p v-click><strong>ModelCount:</strong> mean 0.803 — P75 = 0, P90 = 1.</p>
+<p v-click><strong>DeepSeek &amp; distilled shares:</strong> P90 = 0.</p>
+<p v-click><strong>Permissive share:</strong> mean 0.673.</p>
 </div>
 </template>
 </TwoColumn>
@@ -240,16 +196,15 @@ heading: "Release activity is sparse and heavily zero-inflated"
 
 ---
 layout: academic
-section: Findings
-heading: "Higher-relatedness organizations expand, redirect, and open up"
+heading: "They expand, redirect, and open up"
 ---
 <ResultsTable />
 
-<div style="margin-top: 10px;">
+<div style="margin-top: 14px;">
 <div class="kpi-row" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-<StatCard value="+54.3%" label="H1 · ModelCount at full treatment" note="β = 0.434** · +24.2% at P75 (0.50) · +49.3% at P90 (0.923)" tone="accent" />
-<StatCard value="+2.0 / +2.4 / −7.6 pp" label="H2 · Direction at full treatment" note="DeepSeek-derived / distilled / from-scratch base (β = 0.020***, 0.024**, −0.076**)" />
-<StatCard value="β = 0.156***" label="H3 · Permissive-license share" note="Ecosystem-level openness response; may include inherited licenses" />
+<StatCard v-click value="+54.3%" label="H1 · releases at full treatment" tone="accent" />
+<StatCard v-click value="+2.0 / +2.4 / −7.6 pp" label="H2 · DeepSeek / distilled / base" />
+<StatCard v-click value="β = 0.156***" label="H3 · permissive-license share" />
 </div>
 </div>
 
@@ -265,41 +220,32 @@ For H3, the permissive-license share rises by 0.156. We interpret this carefully
 
 ---
 layout: academic
-section: Interpretation
-heading: "Capability-based generativity meets lineage concentration"
+heading: "The openness–dependence paradox"
 ---
-<TwoColumn ratio="1fr 1fr" gap="20px">
+<TwoColumn ratio="1fr 1fr" gap="36px">
 <template #left>
-<AcademicPanel kicker="More output" title="Capability-based generativity" accent>
-<div style="display: flex; align-items: baseline; gap: 10px; margin: 2px 0 7px;">
-<span style="font-family: var(--font-serif); font-size: 38px; font-weight: 600; color: var(--accent); line-height: 1;">+54.3%</span>
-<span class="tiny">monthly releases at full treatment<br/>(β = 0.434**)</span>
+<AcademicPanel v-click title="Capability-based generativity" accent>
+<div style="display: flex; align-items: baseline; gap: 12px; margin: 4px 0 10px;">
+<span style="font-family: var(--font-serif); font-size: 42px; font-weight: 600; color: var(--accent); line-height: 1;">+54.3%</span>
 </div>
-<ul class="clean-list">
-<li>Trained capability is <strong>reusable without reproducing R1's process</strong>.</li>
-<li>One-to-many propagation: execute, fine-tune, quantize, merge, <strong>distill</strong>.</li>
-<li>High-relatedness organizations expand output more strongly (H1).</li>
-</ul>
+<p>Reusable capability expands follow-on production (β = 0.434**).</p>
 </AcademicPanel>
 </template>
 <template #right>
-<AcademicPanel kicker="More concentration" title="Lineage dependence">
-<ul class="clean-list">
-<li><strong>+2.0 pp</strong> DeepSeek-derived share (β = 0.020***).</li>
-<li><strong>+2.4 pp</strong> distilled-model share (β = 0.024**).</li>
-<li><strong>−7.6 pp</strong> from-scratch base-model share (β = −0.076**).</li>
-</ul>
-<p class="small" style="margin-top: 8px;">Building on R1 became cheaper; building an independent alternative did not become equivalently cheaper.</p>
+<AcademicPanel v-click title="Lineage dependence">
+<p><strong>+2.0 pp</strong> DeepSeek-derived</p>
+<p><strong>+2.4 pp</strong> distilled</p>
+<p><strong>−7.6 pp</strong> from-scratch base</p>
+<p style="margin-top: 8px;">Building on R1 got cheaper; building an alternative did not.</p>
 </AcademicPanel>
 </template>
 </TwoColumn>
 
-<div style="margin-top: 12px;">
-<Callout label="Openness–dependence paradox">
-<strong>Greater ecosystem output</strong> coexists with <strong>stronger concentration around a shared technical lineage</strong>. Absorptive capacity determines who converts the opportunity into output.
+<div v-click style="margin-top: 20px;">
+<Callout>
+Openness increases <strong>generativity</strong> without equivalent <strong>technological independence</strong>.
 </Callout>
 </div>
-<p class="tiny" style="margin-top: 8px;">H3: permissive-license share β = 0.156*** — interpreted as an ecosystem-level openness response that may include mechanical license inheritance among DeepSeek-derived models.</p>
 
 <!--
 [~1:10] How should we interpret this pattern? The positive volume result shows capability-based generativity: because weights are executable and adaptable, organizations can reuse a trained capability without reproducing its complete production process. Distillation is especially important because it allows one model to generate training signals for many student models.
@@ -309,28 +255,20 @@ But the same configuration directs innovation toward a shared lineage. Organizat
 
 ---
 layout: academic
-section: Robustness & Limitations
-heading: "Pre-trends, exclusion thresholds, and influence checks"
-dense: true
+heading: "Robustness"
 ---
-<TwoColumn ratio="1fr 1fr" gap="20px">
+<TwoColumn ratio="1.05fr 0.95fr" gap="36px">
 <template #left>
-<AcademicPanel kicker="Joint pre-trend tests" title="Common window k = −5 to k = −3">
+<AcademicPanel title="Pre-trend tests">
 <PretrendChart />
-<div class="chart-caption">The null of parallel pre-trends is not rejected for any of the five outcomes (all p &gt; 0.37).</div>
+<div class="chart-caption">Common window k = −5 to −3 · all p &gt; 0.37.</div>
 </AcademicPanel>
 </template>
 <template #right>
-<div class="stack-sm">
-<AcademicPanel kicker="Threshold 300" title="Signs and significance preserved">
-<p class="small">ModelCount β = 0.619 (p = 0.008); ShareBase −0.076 (p = 0.024); ShareDeepSeek 0.021 (p &lt; 0.001); ShareDistill 0.024 (p = 0.032); SharePermissive 0.154 (p &lt; 0.001).</p>
-</AcademicPanel>
-<AcademicPanel kicker="Leave-one-out" title="15 largest organizations">
-<p class="small">Dropping each of the 15 largest organizations one at a time leaves all five estimates with their expected signs and significance.</p>
-</AcademicPanel>
-<AcademicPanel kicker="Limitations" title="What the design cannot rule out">
-<p class="small">Single focal release · proxy for absorptive capacity · incomplete self-reported metadata · public Hugging Face releases only · license measure may reflect mechanical inheritance.</p>
-</AcademicPanel>
+<div class="point-list">
+<p v-click><strong>Threshold 300:</strong> all five signs and significance preserved.</p>
+<p v-click><strong>Drop 15 largest organizations:</strong> all five hold.</p>
+<p v-click><strong>Limits:</strong> single release · proxy · self-reported metadata.</p>
 </div>
 </template>
 </TwoColumn>
@@ -345,30 +283,29 @@ We are explicit about limitations: this is one focal release, the treatment is a
 
 ---
 layout: academic-closing
-section: Contribution
 heading: "From production instructions to portable capability"
 ---
 <div class="contribution-grid">
-<article class="contribution-card">
+<article v-click class="contribution-card">
 <div class="contribution-num">01</div>
 <div class="contribution-title">Artifact vs. process openness</div>
-<div class="contribution-body">Open weights transfer a trained capability even when the production process remains only partially reproducible.</div>
+<div class="contribution-body">Open weights transfer capability without full reproducibility.</div>
 </article>
-<article class="contribution-card">
+<article v-click class="contribution-card">
 <div class="contribution-num">02</div>
 <div class="contribution-title">Capability-based generativity</div>
-<div class="contribution-body">Portable capability expands follow-on production without full upstream disclosure; prior related knowledge conditions who exploits it.</div>
+<div class="contribution-body">Portable capability expands follow-on production.</div>
 </article>
-<article class="contribution-card">
+<article v-click class="contribution-card">
 <div class="contribution-num">03</div>
 <div class="contribution-title">Openness–dependence paradox</div>
-<div class="contribution-body">Generativity and lineage concentration can rise together: openness increases output without equivalent technological independence.</div>
+<div class="contribution-body">Generativity rises with lineage concentration.</div>
 </article>
 </div>
 
-<div style="margin-top: 14px;">
-<Callout label="Takeaway" tone="positive">
-Openness can increase <strong>generativity</strong> without producing equivalent <strong>technological independence</strong>.
+<div v-click style="margin-top: 20px;">
+<Callout tone="positive">
+Openness can increase <strong>generativity</strong> without equivalent <strong>technological independence</strong>.
 </Callout>
 </div>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import TocDrawer from '../components/TocDrawer.vue'
+
 defineProps<{
   section?: string
   heading?: string
@@ -7,13 +9,9 @@ defineProps<{
 
 <template>
   <div class="slidev-layout academic-closing">
+    <TocDrawer />
     <header class="academic-header">
-      <div class="academic-header-top">
-        <span class="eyebrow">{{ section }}</span>
-        <span class="academic-brand">ICIS 2026</span>
-      </div>
       <h1 v-if="heading" class="academic-heading">{{ heading }}</h1>
-      <div class="academic-hairline" />
     </header>
     <main class="academic-body">
       <slot />

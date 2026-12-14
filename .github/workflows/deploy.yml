@@ -42,10 +42,10 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Export PDF
-        run: npm run export
+        run: node scripts/export-pdf.mjs reframe.md exports/icis-2026-draft.pdf
 
       - name: Build static site for GitHub Pages
-        run: npx slidev build --base "/${{ github.event.repository.name }}/"
+        run: npx slidev build reframe.md --base "/${{ github.event.repository.name }}/"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -53,8 +53,8 @@ jobs:
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: icis-2026-presentation-pdf
-          path: exports/icis-2026.pdf
+          name: icis-2026-draft-pdf
+          path: exports/icis-2026-draft.pdf
           if-no-files-found: error
 
       - name: Upload GitHub Pages artifact

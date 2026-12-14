@@ -15,7 +15,7 @@ const option = computed(() => {
 
   return {
     animation: false,
-    color: ['#b45309', '#9aa3af'],
+    color: ['#b08a3e', '#bdb6a8'],
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
@@ -30,7 +30,7 @@ const option = computed(() => {
       right: 4,
       itemWidth: 11,
       itemHeight: 7,
-      textStyle: { color: '#697382', fontSize: 10, fontFamily: 'Inter, Segoe UI, sans-serif' },
+      textStyle: { color: '#6f747d', fontSize: 10.5, fontFamily: 'Inter, Segoe UI, sans-serif' },
       data: ['Mean', 'P90'],
     },
     grid: { left: 96, right: 42, top: 26, bottom: 20 },
@@ -71,8 +71,8 @@ const option = computed(() => {
         label: {
           show: true,
           position: 'right',
-          color: '#3d4652',
-          fontSize: 9.5,
+          color: '#3f444c',
+          fontSize: 10.5,
           fontFamily: 'Inter, Segoe UI, sans-serif',
           formatter: (params: { value: number }) => formatValue(params.value),
         },
@@ -86,8 +86,8 @@ const option = computed(() => {
         label: {
           show: true,
           position: 'right',
-          color: '#697382',
-          fontSize: 9.5,
+          color: '#6f747d',
+          fontSize: 10.5,
           fontFamily: 'Inter, Segoe UI, sans-serif',
           formatter: (params: { value: number }) =>
             params.value > 0 ? formatValue(params.value) : '',

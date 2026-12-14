@@ -59,8 +59,8 @@ const option = computed(() => {
         barWidth: 13,
         data: values,
         itemStyle: {
-          color: '#b45309',
-          opacity: 0.82,
+          color: '#b08a3e',
+          opacity: 0.85,
           borderRadius: [0, 2, 2, 0],
         },
         label: {
