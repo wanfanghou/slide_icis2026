@@ -14,21 +14,24 @@ colorSchema: light
 selectable: true
 ---
 
+<div class="cover-top-logos">
+  <BrandMark brand="deepseek" size="sm" />
+  <BrandMark brand="huggingface" size="sm" />
+</div>
+
 <h1 class="cover-title">Closed No More</h1>
 
 <p class="cover-subtitle">How DeepSeek-R1 Reshaped the Productivity, Direction, and Openness of AI Innovation</p>
 
 <div class="cover-rule"></div>
 
-<div class="cover-brands">
-  <BrandStrip />
-</div>
-
 <p class="cover-authors">
   <span class="cover-author-name">Wanfang Hou</span> <span class="cover-author-affiliation">(National University of Singapore)</span>,
   <span class="cover-author-name">Zhewen Liang</span> <span class="cover-author-affiliation">(Nanjing University)</span>,
   <span class="cover-author-name">Lele Kang</span> <span class="cover-author-affiliation">(Nanjing University)</span>
 </p>
+
+<SchoolStrip />
 
 <div class="cover-bottom">ICIS 2026 · December 16</div>
 
@@ -70,7 +73,7 @@ class: anthropic-slide
       <div v-click.display-none="6" class="verdict-note">ISR · MISQ · Management Science</div>
     </div>
     <div v-click.display-none="7" class="verdict verdict-final">
-      <div class="verdict-value">Build our own model to solve the IS paper problem.</div>
+      <div class="verdict-value">Build IS-Specific AI model to publish ISR, MISQ, MS.</div>
     </div>
   </div>
 </div>
@@ -80,16 +83,21 @@ class: anthropic-slide
 
 Now the same model gets a different prompt: please write a paper accepted at ISR, MISQ, or Management Science. Claude thinks again — and this time says sorry, it can't. What it writes is a piece of shit, not a publishable IS paper. So Claude can operate at the frontier of mathematics, but not at the frontier of IS research.
 
-And we cannot expect Anthropic to solve this for us — they do not even sponsor ICIS. So we should build our own model to solve the IS paper problem.
+And we cannot expect Anthropic to solve this for us — they do not even sponsor ICIS. So we should build an IS-specific AI model to publish in ISR, MISQ, and MS.
 
 Once we decide to build, the next question is what to build it on: from scratch, or open weights.
 -->
 
 ---
 layout: academic
-heading: "Open-source AI model or from scratch?"
+heading: "How can we build an IS-specific AI model?"
+subtitle: "Leverage open-source AI models, or build an original base AI model?"
 ---
 <BuildChoiceDiagram />
+
+<div v-click="3" class="choice-tension">
+  <strong>Tension:</strong> choose an open-source AI model but face risk of lock-in; or build an original model from 0 to 1 but face risk of failure?
+</div>
 
 <!--
 [~1:00] Building independently requires high effort, but once we get there we have full control. Building on top of an open-weight model is much faster, but it creates dependence: the base may become closed, or its limitations may become our limitations.
@@ -99,7 +107,7 @@ The open-weight path therefore has three preconditions. First, the open model ha
 
 ---
 layout: academic
-heading: "If we build on an open model, three factors matter"
+heading: "If we build on an open-source AI model, three factors matter"
 class: factors-slide
 ---
 <ThreeFactors />
@@ -142,6 +150,8 @@ heading: "DeepSeek-R1: the first open model to meet all three factors"
   </div>
 </div>
 
+<BenchmarkRankChart />
+
 <!--
 [~0:50] Go back to January 20, 2025. DeepSeek-R1 is the shock: the first open-source model to satisfy all three factors at once. It is capable: its reasoning performance is close to the frontier. It is permissive: it is released under an MIT license, so we can use it without major legal uncertainty. And it is modifiable: the weights are open, so we can build on top.
 
@@ -156,14 +166,14 @@ heading: "How does DeepSeek-R1 shift the build choice?"
 
 <div class="rq-line">
   <div v-click="2"><span class="rq-lead">Research Question:</span> How does <strong>DeepSeek-R1</strong> affect an AI model vendor's choices?</div>
-  <div v-click="3" class="rq-sub"><strong>(1)</strong> Build on an existing model, or train from scratch?</div>
-  <div v-click="4" class="rq-sub"><strong>(2)</strong> Model characteristics — a similar technical trajectory, and more open?</div>
+  <div v-click="3" class="rq-sub"><strong>(1)</strong> Build on an existing model, or build an original base model from 0 to 1?</div>
+  <div v-click="4" class="rq-sub"><strong>(2)</strong> Model features: DeepSeek student models? DeepSeek-similar technical trajectory? More open?</div>
 </div>
 
 <!--
 [~1:00] Here is the choice again: we are an AI model vendor, and we can either build on an existing model or train from scratch. Now place DeepSeek-R1 in the middle. On one hand, a capable, permissive, modifiable base lowers the cost of building on top, pushing vendors toward existing open models. On the other hand, dependence on a shared base raises the value of full control, pushing vendors back toward training from scratch.
 
-So our research question has two parts. First, the build choice: do vendors build on an existing model, or train from scratch? Second, model characteristics: do the models they release follow a similar technical trajectory — and are they more open?
+So our research question has two parts. First, the build choice: do vendors build on an existing model, or build an original base model from 0 to 1? Second, model features: do they release more DeepSeek student models? Do they follow a DeepSeek-similar technical trajectory? And are they more open?
 -->
 
 ---
@@ -181,10 +191,22 @@ layout: academic
 heading: "Empirical design"
 ---
 <div class="design-equation">
+  <div class="design-unit">
+    <div class="design-unit-lead">Unit level</div>
+    <div class="design-unit-value">Organization × Month</div>
+  </div>
 
 $$
 Y_{it} = \beta\,(\mathrm{TreatProp}_i \times \mathrm{Post}_t) + \gamma X_{i,t-1} + \alpha_i + \lambda_t + \varepsilon_{it}
 $$
+
+  <div class="shock-formula-note">
+    <BrandMark brand="deepseek" size="sm" />
+    <div>
+      <div class="shock-formula-title">Shock</div>
+      <div class="shock-formula-sub">DeepSeek-R1 released · 2025/1</div>
+    </div>
+  </div>
 
 </div>
 
@@ -192,6 +214,17 @@ $$
 
 <!--
 [~1:00] Our design is a continuous-treatment difference-in-differences. The independent variable is the pre-R1 text-generation share times Post — Post equals one from February 2025 onward, excluding January 2025. The dependent variables are five outcomes: ModelCount, the number of monthly releases; ShareDeepSeek, the share built on DeepSeek lineage; ShareDistill, the share of distilled models; ShareBase, the share of from-scratch base models; and SharePermissive, the share of permissive-license releases. We include six lagged controls, organization and year-month fixed effects, and standard errors clustered by organization.
+-->
+
+---
+layout: academic
+heading: "Empirical design: controls"
+---
+
+<DesignControls />
+
+<!--
+[~0:40] All controls are lagged one month. Task diversification is the HHI of task tags across the organization's AI models last month, such as text-generation versus text-to-image. Task breadth is the number of distinct task types. Organizational scale is the log count of AI models released through last month. Platform experience is the log number of months the organization has been active on Hugging Face through last month. Framework breadth captures the diversity of frameworks used, such as TensorFlow versus Transformers. Recent activity indicates whether the organization released any AI model in the past six months. We include organization and year-month fixed effects, with standard errors clustered by organization.
 -->
 
 ---
@@ -211,7 +244,7 @@ heading: "Regression results"
 <RegressionReveal />
 
 <!--
-[~1:20] Table 2 reports the main estimates, one column at a time. Column 1, ModelCount: vendors with more pre-R1 text-generation models release more models after DeepSeek-R1 — the PPML coefficient is 0.434, about plus 54.3 percent at full exposure. Column 2, ShareBase: they release fewer from-scratch base models — minus 7.6% at full exposure. Column 3, ShareDeepSeek: they release more DeepSeek-derived models — plus 2.0%. Column 4, ShareDistill: they release more distilled models — plus 2.4%. Column 5, SharePermissive: they license more permissively — more open, not more closed.
+[~1:20] Table 2 reports the main estimates, one column at a time. Column 1, ModelCount: vendors with more pre-R1 text-generation models release more models after DeepSeek-R1 — the PPML coefficient is 0.434, about plus 54.3 percent at full exposure. Column 2, ShareBase: they release fewer original base models — minus 7.6% at full exposure. Column 3, ShareDeepSeek: they release more DeepSeek-derived models — plus 2.0%. Column 4, ShareDistill: they release more distilled models — plus 2.4%. Column 5, SharePermissive: they license more permissively — more open, not more closed.
 -->
 
 ---
@@ -221,7 +254,7 @@ heading: "Findings"
 <FindingsSlide />
 
 <!--
-[~1:00] So how does DeepSeek-R1 affect the choice? Three findings. First, vendors release more models. Second, they build on DeepSeek-R1 — more DeepSeek-derived and distilled models, and fewer original foundation models. Third, they license more permissively. Together, DeepSeek-R1 shifts vendors toward building on an existing model rather than training from scratch.
+[~1:00] So how does DeepSeek-R1 affect the choice? Three findings. First, vendors release more models. Second, they build on DeepSeek-R1 — more DeepSeek-derived and distilled models, and fewer original foundation models. Third, they license more permissively. Together, DeepSeek-R1 shifts vendors toward building on an existing AI model — not original base models.
 -->
 
 ---
@@ -249,7 +282,7 @@ layout: academic-closing
 heading: "Thank you"
 ---
 <div class="closing-takeaway">
-  DeepSeek-R1 shifts vendors toward <strong>building on an existing model</strong> — not <strong>training from scratch</strong>.
+  DeepSeek-R1 shifts vendors toward <strong>building on an existing AI model</strong> — not <strong>original base model</strong>.
 </div>
 
 <div class="closing-thanks">
@@ -268,5 +301,5 @@ heading: "Thank you"
 </div>
 
 <!--
-[~0:30] To conclude: DeepSeek-R1 leads vendors to release more models, to build on DeepSeek-R1 with more derived and distilled models and fewer original foundation models, and to license more permissively. The core takeaway: DeepSeek-R1 shifts vendors toward building on an existing model — not training from scratch. Thank you. Questions welcome.
+[~0:30] To conclude: DeepSeek-R1 leads vendors to release more models, to build on DeepSeek-R1 with more derived and distilled models and fewer original foundation models, and to license more permissively. The core takeaway: DeepSeek-R1 shifts vendors toward building on an existing AI model — not original base models. Thank you. Questions welcome.
 -->

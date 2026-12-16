@@ -12,13 +12,11 @@ const isShown = (n: number) => step.value >= n
   <div class="design-blocks">
     <span v-click="1" class="click-anchor" />
     <span v-click="2" class="click-anchor" />
-    <span v-click="3" class="click-anchor" />
-    <span v-click="4" class="click-anchor" />
 
     <div class="design-block" :class="{ shown: isShown(1), active: isActive(1) }">
       <div class="design-label">IV</div>
       <div />
-      <div class="design-content">Pre-R1 text-generation share × Post (2025/2–, excluding 2025/1)</div>
+      <div class="design-content">Pre-R1 text-generation AI model share × Post (2025/2–, excluding 2025/1)</div>
     </div>
 
     <div class="design-block design-block-dv" :class="{ shown: isShown(2), active: isActive(2) }">
@@ -41,7 +39,7 @@ const isShown = (n: number) => step.value >= n
       <div class="dv-items">
         <div class="dv-item">
           <span class="dv-name">ModelCount</span>
-          <span class="dv-desc">Number of monthly releases.</span>
+          <span class="dv-desc">Number of AI models monthly.</span>
         </div>
         <div class="dv-item">
           <span class="dv-name">ShareDeepSeek</span>
@@ -53,33 +51,16 @@ const isShown = (n: number) => step.value >= n
         </div>
         <div class="dv-item">
           <span class="dv-name">ShareBase</span>
-          <span class="dv-desc">Share of from-scratch base models.</span>
+          <span class="dv-desc">Share of original base AI models.</span>
         </div>
         <div class="dv-item">
           <span class="dv-name">SharePermissive</span>
-          <span class="dv-desc">Share of permissive-license releases.</span>
+          <span class="dv-desc">Share of open-weight (permissive-license) AI models.</span>
         </div>
       </div>
     </div>
 
-    <div class="design-block" :class="{ shown: isShown(3), active: isActive(3) }">
-      <div class="design-label">Controls</div>
-      <div />
-      <div class="design-controls-grid">
-        <span>Task diversification (HHI)</span>
-        <span>Task breadth</span>
-        <span>Organizational scale</span>
-        <span>Framework breadth</span>
-        <span>Platform experience</span>
-        <span>Recent activity</span>
-      </div>
-    </div>
 
-    <div class="design-block" :class="{ shown: isShown(4), active: isActive(4) }">
-      <div class="design-label">Fixed effects</div>
-      <div />
-      <div class="design-content">Organization and year-month</div>
-    </div>
   </div>
 </template>
 
@@ -138,7 +119,7 @@ const isShown = (n: number) => step.value >= n
 
 .design-content {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.3;
   color: var(--ink-soft);
   transform-origin: left center;
@@ -194,7 +175,7 @@ const isShown = (n: number) => step.value >= n
 .dv-item {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   line-height: 1.2;
   transform-origin: left center;
   transition: transform 0.35s ease;
@@ -202,14 +183,14 @@ const isShown = (n: number) => step.value >= n
 
 .dv-name {
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .dv-desc {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 16.5px;
   color: var(--ink-soft);
   transition: color 0.35s ease;
 }

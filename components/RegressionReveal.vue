@@ -25,7 +25,7 @@ const conclusions = [
   },
   {
     tag: 'H2',
-    text: 'They release fewer from-scratch base models (−7.6%).',
+    text: 'They release fewer original base models (−7.6%).',
   },
   {
     tag: 'H2',

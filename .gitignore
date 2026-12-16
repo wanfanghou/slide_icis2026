@@ -4,6 +4,7 @@ node_modules/
 
 # Build and export outputs
 dist/
+dist-single/
 exports/
 .slidev/
 __pycache__/

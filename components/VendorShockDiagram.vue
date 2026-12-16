@@ -2,6 +2,7 @@
   <div class="shock-diagram">
     <div class="shock-vendor">
       <div class="shock-vendor-text">We are an AI model vendor</div>
+      <div class="shock-vendor-sub">We want to build an IS-specific AI model.</div>
     </div>
 
     <svg
@@ -62,6 +63,7 @@
     </svg>
 
     <div v-click="1" class="shock-deepseek">
+      <div class="shock-badge">Shock</div>
       <svg class="deepseek-whale" viewBox="0 0 24 24" role="img" aria-label="DeepSeek">
         <path
           fill="#5786FE"
@@ -106,25 +108,29 @@
 
     <div class="shock-options">
       <div class="shock-option shock-open">
-        <div class="shock-option-title">Build on an open-source AI model</div>
-        <div class="shock-line shock-benefit">
-          <span class="shock-tag">Benefit</span>
-          <span class="shock-line-text">Fast to build, modifiable</span>
-        </div>
-        <div class="shock-line shock-cost">
-          <span class="shock-tag">Cost</span>
-          <span class="shock-line-text">Dependent on the base</span>
+        <div class="shock-option-title">Leverage open-source AI models</div>
+        <div class="shock-groups">
+          <div class="shock-group shock-benefit">
+            <div class="shock-group-title">Benefit</div>
+            <div class="shock-group-text">Fast setup · Modifiable</div>
+          </div>
+          <div class="shock-group shock-cost">
+            <div class="shock-group-title">Cost</div>
+            <div class="shock-group-text">Lock-in risk</div>
+          </div>
         </div>
       </div>
       <div class="shock-option shock-scratch">
-        <div class="shock-option-title">Train from scratch</div>
-        <div class="shock-line shock-benefit">
-          <span class="shock-tag">Benefit</span>
-          <span class="shock-line-text">Full control</span>
-        </div>
-        <div class="shock-line shock-cost">
-          <span class="shock-tag">Cost</span>
-          <span class="shock-line-text">High effort from 0 to 1</span>
+        <div class="shock-option-title">Build Original Base AI model</div>
+        <div class="shock-groups">
+          <div class="shock-group shock-benefit">
+            <div class="shock-group-title">Benefit</div>
+            <div class="shock-group-text">Full control</div>
+          </div>
+          <div class="shock-group shock-cost">
+            <div class="shock-group-title">Cost</div>
+            <div class="shock-group-text">High effort</div>
+          </div>
         </div>
       </div>
     </div>
@@ -153,10 +159,18 @@
 
 .shock-vendor-text {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.2;
   color: var(--ink);
+}
+
+.shock-vendor-sub {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-soft);
 }
 
 .shock-vendor-arrow {
@@ -177,6 +191,7 @@
 }
 
 .shock-deepseek {
+  position: relative;
   grid-column: 3;
   grid-row: 1 / span 2;
   align-self: center;
@@ -189,6 +204,25 @@
   border-left: 3px solid #5786fe;
   border-radius: 0 10px 10px 0;
   text-align: center;
+}
+
+.shock-badge {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .deepseek-whale {
@@ -253,31 +287,31 @@
   color: var(--ink);
 }
 
-.shock-line {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 5px;
+.shock-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 6px;
 }
 
-.shock-tag {
-  flex: 0 0 52px;
+.shock-group-title {
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
-.shock-benefit .shock-tag {
+.shock-benefit .shock-group-title {
   color: #8a6a2a;
 }
 
-.shock-cost .shock-tag {
+.shock-cost .shock-group-title {
   color: #b65b3c;
 }
 
-.shock-line-text {
+.shock-group-text {
+  margin-top: 2px;
   font-size: 13.5px;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--ink-soft);
 }
 </style>

@@ -8,6 +8,7 @@
     "dev": "slidev --open",
     "dev:remote": "slidev --host 0.0.0.0",
     "build": "slidev build",
+    "build:single": "node scripts/build-single-html.mjs reframe.md exports/icis-2026-offline.html",
     "export": "node scripts/export-pdf.mjs",
     "typecheck": "vue-tsc --noEmit",
     "validate": "node scripts/validate-content.mjs",

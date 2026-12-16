@@ -9,7 +9,7 @@
         </svg>
       </div>
       <div class="tf-name">Capability</div>
-      <div class="tf-desc">Can the open model get close to the closed frontier?</div>
+      <div class="tf-desc">Is an open-source AI model smart enough — relative to a closed frontier AI model?</div>
     </div>
 
     <div v-click class="tf-row">

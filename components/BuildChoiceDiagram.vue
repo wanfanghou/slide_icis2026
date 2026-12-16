@@ -1,3 +1,10 @@
+<script setup lang="ts">
+import deepseekLogo from '../assets/deepseek-logo.svg'
+import qwenLogo from '../assets/qwen-logo.svg'
+import metaLogo from '../assets/meta-logo.svg'
+import googleLogo from '../assets/google-logo.svg'
+</script>
+
 <template>
   <div class="choice-diagram">
     <div class="choice-root">
@@ -46,36 +53,42 @@
 
     <div class="choice-options">
       <div v-click="1" class="choice-option choice-open">
-        <div class="choice-title">Build on an open-source AI model</div>
+        <div class="choice-title">Leverage open-source AI models</div>
+        <div class="choice-models" aria-label="Examples: DeepSeek, Qwen, Llama, Gemma">
+          <span class="choice-model"><img :src="deepseekLogo" alt="DeepSeek">DeepSeek</span>
+          <span class="choice-model"><img :src="qwenLogo" alt="Qwen">Qwen</span>
+          <span class="choice-model"><img :src="metaLogo" alt="Llama">Llama</span>
+          <span class="choice-model"><img :src="googleLogo" alt="Gemma">Gemma</span>
+        </div>
         <div class="choice-groups">
           <div class="choice-group benefit">
             <div class="choice-group-title">Benefit</div>
             <ul>
-              <li>Fast to build</li>
-              <li>Open weights let us adapt and modify it</li>
+              <li>Fast setup</li>
+              <li>Modifiable</li>
             </ul>
           </div>
           <div class="choice-group cost">
             <div class="choice-group-title">Cost</div>
             <ul>
-              <li>Dependent on the base model staying open and workable</li>
+              <li>Lock-in risk</li>
             </ul>
           </div>
         </div>
       </div>
       <div v-click="2" class="choice-option choice-scratch">
-        <div class="choice-title">Train from scratch</div>
+        <div class="choice-title">Build Original Base AI model</div>
         <div class="choice-groups">
           <div class="choice-group benefit">
             <div class="choice-group-title">Benefit</div>
             <ul>
-              <li>Full control if it works</li>
+              <li>Full control</li>
             </ul>
           </div>
           <div class="choice-group cost">
             <div class="choice-group-title">Cost</div>
             <ul>
-              <li>From 0 to 1: high effort</li>
+              <li>High effort</li>
             </ul>
           </div>
         </div>
@@ -160,11 +173,38 @@
   color: var(--ink);
 }
 
+.choice-models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.choice-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.choice-model img {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex: none;
+}
+
 .choice-groups {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .choice-group-title {

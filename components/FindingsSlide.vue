@@ -49,7 +49,7 @@ const isActive = (n: number) => step.value === n - 1
     </div>
 
     <div class="finding-close" :class="{ shown: step >= 3, active: step === 3 }">
-      DeepSeek-R1 shifts vendors toward <strong>building on an existing model</strong> — not <strong>training from scratch</strong>.
+      DeepSeek-R1 shifts vendors toward <strong>building on an existing AI model</strong> — not <strong>original base model</strong>.
     </div>
   </div>
 </template>

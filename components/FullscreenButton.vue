@@ -2,17 +2,22 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const isFullscreen = ref(false)
+const button = ref<HTMLButtonElement | null>(null)
 
 function syncFullscreen() {
   isFullscreen.value = Boolean(document.fullscreenElement)
+  if (document.activeElement === button.value) button.value?.blur()
 }
 
 async function toggleFullscreen() {
+  button.value?.blur()
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
     else await document.documentElement.requestFullscreen()
   } catch {
     // Browser may reject fullscreen without a direct user gesture.
+  } finally {
+    button.value?.blur()
   }
 }
 
@@ -22,10 +27,13 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
 
 <template>
   <button
+    ref="button"
     type="button"
+    tabindex="-1"
     class="fullscreen-btn"
     :aria-label="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
     :title="isFullscreen ? 'Exit fullscreen (F)' : 'Fullscreen (F)'"
+    @mousedown.prevent
     @click="toggleFullscreen"
   >
     <svg v-if="!isFullscreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

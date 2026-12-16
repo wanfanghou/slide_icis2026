@@ -148,6 +148,19 @@
   justify-content: center;
 }
 
+.choice-tension {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.choice-tension strong {
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
 .academic-footer {
   flex: 0 0 auto;
   display: flex;
@@ -250,10 +263,13 @@
   border-radius: 0;
 }
 
-.cover-brands {
+.cover-top-logos {
+  position: absolute;
+  top: 28px;
+  left: 40px;
   display: flex;
-  justify-content: center;
-  margin: 0 auto 24px;
+  align-items: center;
+  gap: 10px;
 }
 
 .cover-authors {
@@ -759,8 +775,70 @@
 
 /* Empirical design slide */
 .design-equation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
   padding: 2px 0;
   text-align: center;
+}
+
+.design-equation .katex-display {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.design-unit {
+  flex: 0 0 160px;
+  text-align: left;
+}
+
+.design-unit-lead {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.design-unit-value {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.shock-formula-note {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 7px;
+  border: 1px solid #d6defc;
+  border-radius: 9px;
+  background: #f6f9ff;
+}
+
+.shock-formula-title {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3f6fe8;
+}
+
+.shock-formula-sub {
+  margin-top: 1px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--ink-soft);
 }
 
 .design-equation .katex {
